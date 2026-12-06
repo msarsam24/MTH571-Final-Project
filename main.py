@@ -110,8 +110,8 @@ def main():
         lambda t:0.0,
         lambda t:0.0,
         lambda t:0.0,
+        lambda t:3*np.exp(-.5*t)*np.sin(np.sqrt(-eig[0])*t),
         lambda t:0.0,
-        lambda t:3*np.exp(-.5*t)*np.sin(np.sqrt(-eig[1])*t),
         lambda t:0.0,
     ]
     A=OscillatorMatrix(mass,k)
@@ -120,7 +120,7 @@ def main():
     initialTime=0
     initialState=np.array([1,0,0])
     #initialState=np.concatenate([initialState,np.zeros(NUM_OSCILLATORS)])
-    oscillatorSimulation=Simulation(initialTime,initialState,propagator)
+    #oscillatorSimulation=Simulation(initialTime,initialState,propagator)
     LorentzSimulation=Simulation(initialTime,initialState,LorentzPropagator)
     #vPythonOscillator(oscillatorSimulation)
     LorentzAttractorSimulation(LorentzSimulation)  
@@ -129,4 +129,3 @@ if __name__ == "__main__":
     
 
 
-#make_trail=True,trail_radius=.05,trail_color=color.red,trail_type="curve",retain=500
